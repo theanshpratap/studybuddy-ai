@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StudyBuddy AI — Learn something, then prove it</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="board-texture" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">✎</span>
+    <span class="brand-name">StudyBuddy<span class="accent">AI</span></span>
+  </div>
+  <nav class="mode-toggle" role="tablist" aria-label="Mode">
+    <button class="mode-btn active" data-mode="tutor" role="tab" aria-selected="true">Tutor</button>
+    <button class="mode-btn" data-mode="quiz" role="tab" aria-selected="false">Quiz</button>
+  </nav>
+</header>
+
+<main class="desk">
+
+  <!-- Setup card, shared between modes -->
+  <section class="card setup-card" aria-label="Subject setup">
+    <h1 class="headline">What are we studying<span class="dot">?</span></h1>
+    <p class="sub">Pick a subject and a topic — StudyBuddy tunes its explanations and quiz questions to match.</p>
+
+    <div class="field-row">
+      <label class="field">
+        <span class="field-label">Subject</span>
+        <select id="subject-select">
+          <option>Mathematics</option>
+          <option>Physics</option>
+          <option>Biology</option>
+          <option>Chemistry</option>
+          <option>History</option>
+          <option>Computer Science</option>
+          <option>Economics</option>
+          <option>Literature</option>
+          <option value="__custom">Custom…</option>
+        </select>
+      </label>
+      <label class="field" id="custom-subject-field" hidden>
+        <span class="field-label">Custom subject</span>
+        <input type="text" id="custom-subject" placeholder="e.g. Astrophysics" />
+      </label>
+      <label class="field">
+        <span class="field-label">Topic (optional)</span>
+        <input type="text" id="topic-input" placeholder="e.g. Newton's Laws" />
+      </label>
+    </div>
+
+    <!-- Quiz-only controls -->
+    <div class="field-row quiz-only" hidden>
+      <label class="field">
+        <span class="field-label">Difficulty</span>
+        <select id="difficulty-select">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">Questions</span>
+        <select id="num-questions-select">
+          <option>3</option>
+          <option selected>5</option>
+          <option>8</option>
+          <option>10</option>
+        </select>
+      </label>
+      <button class="btn-primary" id="generate-quiz-btn">Generate quiz</button>
+    </div>
+  </section>
+
+  <!-- TUTOR MODE -->
+  <section class="card panel tutor-panel" id="tutor-panel" aria-label="Tutor chat">
+    <div class="chat-log" id="chat-log">
+      <div class="msg msg-assistant">
+        <div class="msg-bubble">Hi, I'm StudyBuddy. Set a subject above, then ask me anything — a concept you're stuck on, a question from your homework, or "explain it like I'm new to this."</div>
+      </div>
+    </div>
+    <form class="chat-input-row" id="chat-form">
+      <textarea id="chat-input" rows="1" placeholder="Ask a question…" aria-label="Your question"></textarea>
+      <button type="submit" class="btn-primary send-btn" id="send-btn">Ask</button>
+    </form>
+  </section>
+
+  <!-- QUIZ MODE -->
+  <section class="card panel quiz-panel" id="quiz-panel" hidden aria-label="Quiz">
+    <div id="quiz-empty" class="quiz-empty">
+      <p>Set your subject, difficulty, and question count above, then generate a quiz.</p>
+    </div>
+    <div id="quiz-loading" class="quiz-loading" hidden>
+      <div class="chalk-spinner" aria-hidden="true"></div>
+      <p>Writing your quiz…</p>
+    </div>
+    <div id="quiz-body" class="quiz-body" hidden></div>
+    <div id="quiz-results" class="quiz-results" hidden></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>Built with Vibe Coding · Frontend + FastAPI backend + Gemini API · Containerized on AWS</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
